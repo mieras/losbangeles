@@ -1,0 +1,297 @@
+---
+import '../styles/tokens.scss';
+import '../styles/global.css';
+
+const typeSteps = [
+  { token: '--fs--3', tw: null },
+  { token: '--fs--2', tw: 'text-xs' },
+  { token: '--fs--1', tw: 'text-sm' },
+  { token: '--fs-0',  tw: 'text-base', isBase: true },
+  { token: '--fs-1',  tw: 'text-lg' },
+  { token: '--fs-2',  tw: 'text-xl' },
+  { token: '--fs-3',  tw: 'text-2xl' },
+  { token: '--fs-4',  tw: 'text-3xl' },
+  { token: '--fs-5',  tw: 'text-4xl' },
+  { token: '--fs-6',  tw: null },
+  { token: '--fs-7',  tw: null },
+  { token: '--fs-8',  tw: null },
+];
+
+const spaceSteps = [
+  { token: '--space-3xs', name: '3xs' },
+  { token: '--space-2xs', name: '2xs' },
+  { token: '--space-xs',  name: 'xs' },
+  { token: '--space-s',   name: 's', isBase: true },
+  { token: '--space-m',   name: 'm' },
+  { token: '--space-l',   name: 'l' },
+  { token: '--space-xl',  name: 'xl' },
+  { token: '--space-2xl', name: '2xl' },
+  { token: '--space-3xl', name: '3xl' },
+];
+
+const colors = [
+  { name: 'Black',  token: '--color-black', value: 'oklch(10% 0 0)',      bg: 'oklch(10% 0 0)',    fg: 'oklch(98% 0 0)' },
+  { name: 'White',  token: '--color-white', value: 'oklch(98% 0 0)',      bg: 'oklch(98% 0 0)',    fg: 'oklch(10% 0 0)', border: true },
+  { name: 'Cream',  token: '--color-cream', value: 'oklch(95% 0.02 90)',  bg: 'oklch(95% 0.02 90)', fg: 'oklch(10% 0 0)' },
+];
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design System — Los Bangeles</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="label">Los Bangeles</p>
+        <h1 class="text-2xl">Design System</h1>
+      </header>
+
+      <!-- Colours -->
+      <section>
+        <h2 class="section-title">Colours</h2>
+        <div class="color-grid">
+          {colors.map(c => (
+            <div class="color-swatch" style={`--swatch-bg: ${c.bg}; --swatch-fg: ${c.fg}`}>
+              <div class="swatch-block" class:list={[{ 'swatch-border': c.border }]}></div>
+              <div class="swatch-meta">
+                <span class="swatch-name">{c.name}</span>
+                <code class="swatch-token">{c.token}</code>
+                <code class="swatch-value">{c.value}</code>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Typography -->
+      <section>
+        <h2 class="section-title">Typography</h2>
+        <div class="type-scale">
+          {typeSteps.map(step => (
+            <div class="type-row" class:list={[{ 'type-row--base': step.isBase }]}>
+              <div class="type-meta">
+                <code>{step.token}</code>
+                {step.tw && <code class="type-tw">{step.tw}</code>}
+                {!step.tw && <span class="type-unmapped">unmapped</span>}
+              </div>
+              <div class="type-sample" style={`font-size: var(${step.token})`}>
+                Los Bangeles
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- Spacing -->
+      <section>
+        <h2 class="section-title">Spacing</h2>
+        <div class="space-scale">
+          {spaceSteps.map(step => (
+            <div class="space-row" class:list={[{ 'space-row--base': step.isBase }]}>
+              <div class="space-meta">
+                <code>{step.token}</code>
+                <code class="space-tw">p-{step.name} / m-{step.name}</code>
+              </div>
+              <div class="space-bar-wrap">
+                <div class="space-bar" style={`width: var(${step.token})`}></div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <p class="space-note">All values fluid: 360px → 1920px viewport</p>
+      </section>
+
+      <!-- Font -->
+      <section>
+        <h2 class="section-title">Typeface</h2>
+        <div class="font-block">
+          <p class="font-display">Neue Haas<br />Grotesk<br />Display Pro</p>
+          <div class="font-meta">
+            <code>--font-sans</code>
+            <code>font-sans</code>
+          </div>
+        </div>
+        <p class="font-pangram">
+          ABCDEFGHIJKLMNOPQRSTUVWXYZ<br />
+          abcdefghijklmnopqrstuvwxyz<br />
+          0123456789 .,:;!?&@#
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--color-white);
+    color: var(--color-black);
+    font-family: var(--font-sans);
+    font-size: var(--fs-0);
+    line-height: 1.5;
+  }
+
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-xl) var(--space-l);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3xl);
+  }
+
+  header {
+    border-bottom: 1px solid currentColor;
+    padding-bottom: var(--space-m);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .label {
+    font-size: var(--fs--1);
+    opacity: 0.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  section { display: flex; flex-direction: column; gap: var(--space-l); }
+
+  .section-title {
+    font-size: var(--fs--1);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.4;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: var(--space-xs);
+  }
+
+  /* Colours */
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-m);
+  }
+
+  .color-swatch { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+  .swatch-block {
+    height: 120px;
+    background: var(--swatch-bg);
+    border-radius: 2px;
+  }
+
+  .swatch-border { border: 1px solid oklch(80% 0 0); }
+
+  .swatch-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .swatch-name { font-size: var(--fs-0); font-weight: 400; }
+  .swatch-token, .swatch-value { font-size: var(--fs--2); opacity: 0.5; font-family: monospace; }
+
+  /* Typography */
+  .type-scale { display: flex; flex-direction: column; gap: var(--space-s); }
+
+  .type-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: baseline;
+    gap: var(--space-m);
+    padding: var(--space-xs) 0;
+  }
+
+  .type-row--base {
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+    padding: var(--space-xs) 0;
+    opacity: 1;
+  }
+
+  .type-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .type-meta code { font-size: var(--fs--2); font-family: monospace; opacity: 0.5; }
+  .type-tw { color: oklch(55% 0.15 250); opacity: 1 !important; }
+  .type-unmapped { font-size: var(--fs--2); opacity: 0.3; font-style: italic; }
+
+  .type-sample {
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Spacing */
+  .space-scale { display: flex; flex-direction: column; gap: var(--space-xs); }
+
+  .space-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    align-items: center;
+    gap: var(--space-m);
+    padding: var(--space-2xs) 0;
+  }
+
+  .space-row--base {
+    border-top: 1px solid currentColor;
+    border-bottom: 1px solid currentColor;
+  }
+
+  .space-meta { display: flex; flex-direction: column; gap: 2px; }
+  .space-meta code { font-size: var(--fs--2); font-family: monospace; opacity: 0.5; }
+  .space-tw { color: oklch(55% 0.15 250); opacity: 1 !important; }
+
+  .space-bar-wrap { display: flex; align-items: center; }
+
+  .space-bar {
+    height: var(--space-s);
+    background: var(--color-black);
+    min-width: 2px;
+    max-width: 100%;
+  }
+
+  .space-note { font-size: var(--fs--2); opacity: 0.4; }
+
+  /* Font */
+  .font-block {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-l);
+  }
+
+  .font-display {
+    font-size: var(--fs-5);
+    line-height: 1;
+    font-weight: 400;
+  }
+
+  .font-meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    text-align: right;
+  }
+
+  .font-meta code { font-size: var(--fs--2); font-family: monospace; opacity: 0.5; }
+
+  .font-pangram {
+    font-size: var(--fs--1);
+    line-height: 1.8;
+    opacity: 0.5;
+    letter-spacing: 0.04em;
+  }
+</style>

@@ -1,0 +1,31 @@
+@use "utopia-core-scss" as utopia;
+
+:root {
+  --color-black: oklch(10% 0 0);
+  --color-white: oklch(98% 0 0);
+  --color-cream: oklch(95% 0.02 90);
+
+  @include utopia.generateTypeScale((
+    "minWidth": 360,
+    "maxWidth": 1920,
+    "minFontSize": 18,
+    "maxFontSize": 20,
+    "minTypeScale": 1.2,
+    "maxTypeScale": 1.25,
+    "positiveSteps": 8,
+    "negativeSteps": 3,
+    "prefix": "fs-",
+    "relativeTo": "viewport"
+  ));
+
+  @include utopia.generateSpaceScale((
+    "minWidth": 360,
+    "maxWidth": 1920,
+    "minSize": 18,
+    "maxSize": 20,
+    "positiveSteps": (1.5, 2, 3, 4, 6),
+    "negativeSteps": (0.75, 0.5, 0.25, 0.1),
+    "customSizes": ("s-l"),
+    "prefix": "space-"
+  ));
+}

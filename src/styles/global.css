@@ -1,0 +1,35 @@
+@import url('https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro');
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+}
+
+@theme inline {
+  --font-sans: 'Neue Haas Grotesk Display Pro', sans-serif;
+
+  --color-black: var(--color-black);
+  --color-white: var(--color-white);
+  --color-cream: var(--color-cream);
+
+  --font-size-xs:   var(--fs--2);
+  --font-size-sm:   var(--fs--1);
+  --font-size-base: var(--fs-0);
+  --font-size-lg:   var(--fs-1);
+  --font-size-xl:   var(--fs-2);
+  --font-size-2xl:  var(--fs-3);
+  --font-size-3xl:  var(--fs-4);
+  --font-size-4xl:  var(--fs-5);
+
+  --spacing-3xs: var(--space-3xs);
+  --spacing-2xs: var(--space-2xs);
+  --spacing-xs:  var(--space-xs);
+  --spacing-s:   var(--space-s);
+  --spacing-m:   var(--space-m);
+  --spacing-l:   var(--space-l);
+  --spacing-xl:  var(--space-xl);
+  --spacing-2xl: var(--space-2xl);
+  --spacing-3xl: var(--space-3xl);
+}
